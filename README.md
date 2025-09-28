@@ -393,4 +393,125 @@ fetch('https://jsonplaceholder.typicode.com/posts/1')
 // LocalStorage
 localStorage.setItem('name', 'علی');
 console.log(localStorage.getItem('name')); // "علی"
+```
+## بخش 22 :  Scope Chain and Variable Shadowing
+```js
+let name = "Ali";
+
+function greet() {
+  let name = "Sara";  // Shadowing variable from outer scope
+  console.log(name);  // Sara
+}
+
+greet();
+console.log(name);    // Ali
+```
+## بخش 23 : this keyword in different contexts
+```js
+const obj = {
+  name: "Object",
+  showThis() {
+    console.log(this.name);
+  }
+};
+
+obj.showThis(); // Object
+
+function standalone() {
+  console.log(this);
+}
+
+standalone();  // window (یا undefined در strict mode)
+```
+## بخش : 24  ES Modules (import/export)
+```js
+// math.js
+export function add(a, b) {
+  return a + b;
+}
+
+// main.js
+import { add } from './math.js';
+console.log(add(2, 3));  // 5
+```
+## بخش 25 : Memory management and Garbage Collection
+```js
+function createObj() {
+  let obj = {name: "temp"};
+  return obj;
+}
+
+let myObj = createObj();
+// وقتی myObj به null یا undefined تغییر کند، حافظه obj آزاد می‌شود
+myObj = null;
+```
+## بخش 26 :Memory management and Garbage Collection
+```js
+function createObj() {
+  let obj = {name: "temp"};
+  return obj;
+}
+
+let myObj = createObj();
+// وقتی myObj به null یا undefined تغییر کند، حافظه obj آزاد می‌شود
+myObj = null;
+```
+## بخش 27 : Clean Code and JavaScript Best Practices
+```js 
+// Bad practice
+function c(a, b) {
+  return a+b;
+}
+
+// Clean code
+function calculateSum(firstNumber, secondNumber) {
+  return firstNumber + secondNumber;
+}
+```
+## بخش 28 :Proxy and Reflect APIs
+```js
+const target = {};
+const handler = {
+  get: (obj, prop) => {
+    return prop in obj ? obj[prop] : `Property ${prop} does not exist`;
+  }
+};
+
+const proxy = new Proxy(target, handler);
+console.log(proxy.name); // Property name does not exist
+```
+## بخش 29 :Simple Design Patterns (Factory, Module Pattern)
+```js
+// Factory Pattern
+function createPerson(name, age) {
+  return {
+    name,
+    age,
+    greet() {
+      console.log(`Hi, I'm ${name}`);
+    }
+  };
+}
+
+const person = createPerson("Ali", 30);
+person.greet(); // Hi, I'm Ali
+
+// Module Pattern
+const counterModule = (function() {
+  let count = 0;
+  return {
+    increment() {
+      count++;
+      console.log(count);
+    },
+    reset() {
+      count = 0;
+      console.log(count);
+    }
+  };
+})();
+
+counterModule.increment(); // 1
+counterModule.reset();     // 0
+```
 
