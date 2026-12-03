@@ -1062,3 +1062,14 @@ Made with ❤️ for the JS community &nbsp;|&nbsp; ساخته‌شده با ❤
 ![Stars](https://img.shields.io/badge/⭐_Star_this_repo_if_it_helped!-yellow?style=for-the-badge)
 
 </div>
+
+## How to use this reference
+
+This bilingual JavaScript reference is organized into 27 topics, from variables and control flow to asynchronous programming, browser APIs and design patterns. It is a documentation-only repository; no application build or package installation is required.
+
+For language-only snippets, use a modern Node.js runtime and run a saved example with `node example.js`. For DOM and browser Web API examples, use a local HTML page and the browser developer console. Module examples may require an .mjs file or a module-enabled project.
+
+Suggested learning sequence: basics → functions and collections → scope and objects → promises and the event loop → DOM and Web APIs → design patterns. Run one snippet at a time, change its inputs and compare the output. Treat the examples as learning material, not production-ready implementations. Use synthetic data for browser storage and network examples, and never embed secrets in client-side JavaScript.
+
+Reference: [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
+
